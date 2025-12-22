@@ -45,8 +45,8 @@
 
     </div>
 
-    <useLoading v-if="isLoading" />
-    <useAlert 
+    <BaseLoading v-if="isLoading" />
+    <BaseAlert 
         v-if="isAlert" 
         :title="alertTitle" 
         :message="alertMessage" 
