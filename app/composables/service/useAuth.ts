@@ -4,7 +4,8 @@ export const useAuth = () => {
 
         type loginResponse = {
             status: number,
-            message: string
+            message: string,
+            identifier: string,
         }
 
         const result = await $fetch<loginResponse>('/api-prod/login', {

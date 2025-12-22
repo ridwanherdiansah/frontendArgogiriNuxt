@@ -56,10 +56,12 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { useAuth } from '~/composables/service/useAuth';
-import useLoading from '~/composables/base/useLoading.vue';
-import useAlert from '~/composables/base/useAlert.vue';
+import { useCookieHelper } from '~/composables/useCookieHelper';
+import BaseAlert from '~/components/base/BaseAlert.vue';
+import BaseLoading from '~/components/base/BaseLoading.vue';
 
 const { loginFetch } = useAuth();
+const { saveIdentifier } = useCookieHelper();
 const isLoading = ref(false)
 const isAlert = ref(false)
 const alertTitle = ref('')
@@ -74,11 +76,15 @@ const onLogin = async () => {
         const result = await loginFetch({
             email: email.value,
             password: password.value
-        })
+        });
 
         if (result.status) {
-            alertTitle.value = "Sukses!"
-            alertMessage.value = "Login berhasil."
+
+            // save to cookie
+            saveIdentifier(result.identifier);
+
+            await navigateTo("/")
+
         } else {
             alertTitle.value = "Gagal Login"
             alertMessage.value = result.message || "Terjadi masalah."

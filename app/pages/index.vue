@@ -1,4 +1,5 @@
-<script setup>
-onMounted(() => navigateTo('/auth/login'))
+<script setup lang="ts">
+navigateTo('/main')
 </script>
+
 <template></template>
