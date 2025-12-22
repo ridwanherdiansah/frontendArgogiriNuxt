@@ -13,6 +13,7 @@
 <script lang="ts" setup>
 import BaseSplasScreen from './components/base/BaseSplasScreen.vue'
 import { useCookieHelper } from '~/composables/useCookieHelper'
+import { useBoosData } from './composables/useBoosData'
 
 const isLoadingGetData = ref(true)
 const progres = ref(0)
